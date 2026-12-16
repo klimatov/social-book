@@ -120,11 +120,11 @@ textarea {
 }
 
 .post {
-  padding-bottom: 19px;
+  padding-bottom: 14px;
 }
 
 .post-open {
-  padding-bottom: 29px;
+  padding-bottom: 24px;
 }
 
 .post-text {
@@ -216,7 +216,7 @@ textarea {
   min-width: 0;
   min-height: 43px;
   margin: 0;
-  padding: 11px 17px;
+  padding: 0 17px;
   font-size: 16px;
   line-height: 20px;
   overflow-wrap: anywhere;

@@ -31,13 +31,14 @@ const postsSlice = createSlice({
   reducers: {
     addPost: {
       reducer(state, action) {
+        if (!action.payload.text) return
         state.unshift(action.payload)
       },
       prepare(text) {
         return {
           payload: {
             id: nanoid(),
-            text,
+            text: text.trim(),
             commentsOpen: false,
             comments: [],
           },
@@ -46,11 +47,12 @@ const postsSlice = createSlice({
     },
     updatePost: {
       reducer(state, action) {
+        if (!action.payload.text) return
         const post = state.find((item) => item.id === action.payload.id)
         if (post) post.text = action.payload.text
       },
       prepare(id, text) {
-        return { payload: { id, text } }
+        return { payload: { id, text: text.trim() } }
       },
     },
     deletePost(state, action) {
@@ -62,16 +64,16 @@ const postsSlice = createSlice({
     },
     addComment: {
       reducer(state, action) {
+        if (!action.payload.text) return
         const post = state.find((item) => item.id === action.payload.postId)
-        if (post) {
-          post.comments.push({
-            id: action.payload.id,
-            text: action.payload.text,
-          })
-        }
+        if (!post) return
+        post.comments.push({
+          id: action.payload.id,
+          text: action.payload.text,
+        })
       },
       prepare(postId, text) {
-        return { payload: { postId, id: nanoid(), text } }
+        return { payload: { postId, id: nanoid(), text: text.trim() } }
       },
     },
     deleteComment: {
