@@ -1,0 +1,370 @@
+:root {
+  --bg: #e1f8ff;
+  --card: #fcfbfb;
+  --blue: #216cff;
+  --line: #0094ff;
+  --pink: #ff218b;
+  --ink: #000;
+  --muted-line: #9c9c9c;
+  --field-border: #6e6e6e;
+  --overlay: rgba(108, 158, 255, 0.59);
+  --shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --radius: 15px;
+  --font: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 29px 16px 48px;
+}
+
+.column {
+  width: min(800px, 100%);
+  margin: 0 auto;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 37px;
+  margin-top: 59px;
+}
+
+.add-form,
+.post,
+.modal,
+.comment-text {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.add-form {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  height: 89px;
+  margin: 0;
+  padding: 0 16px 0 21px;
+}
+
+.add-form input,
+.comment-form input,
+.modal textarea {
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  height: 51px;
+  background: var(--card);
+  font-size: 24px;
+  padding: 0 12px;
+}
+
+.add-form input::placeholder,
+.comment-form input::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--card);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.btn-primary {
+  background: var(--blue);
+}
+
+.btn-danger {
+  background: var(--pink);
+}
+
+.btn-add {
+  width: 177px;
+  height: 51px;
+  font-size: 24px;
+}
+
+.post {
+  padding-bottom: 19px;
+}
+
+.post-open {
+  padding-bottom: 29px;
+}
+
+.post-text {
+  margin: 16px 27px 0 21px;
+  min-height: 104px;
+  font-size: 24px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.post-rule {
+  height: 1px;
+  margin: 7px 29px 0 21px;
+  background: var(--muted-line);
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+  padding: 0 29px 0 21px;
+}
+
+.post-count {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.btn-comments {
+  width: 156px;
+  height: 43px;
+  font-size: 16px;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-close {
+  width: 121px;
+  height: 43px;
+  font-size: 16px;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 0 29px 0 21px;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  background: #fff;
+  font-size: 16px;
+  padding: 0 20px;
+}
+
+.btn-add-comment {
+  width: 117px;
+  height: 43px;
+  font-size: 16px;
+}
+
+.comments {
+  display: flex;
+  flex-direction: column;
+  gap: 31px;
+  list-style: none;
+  margin: 31px 0 0;
+  padding: 0 29px 0 20px;
+}
+
+.comment {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.comment-text {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  margin: 0;
+  padding: 11px 17px;
+  font-size: 16px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.btn-delete-comment {
+  width: 107px;
+  height: 43px;
+  font-size: 16px;
+}
+
+.btn-hide {
+  width: 115px;
+  height: 43px;
+  margin: 31px 0 0 21px;
+  font-size: 16px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--overlay);
+}
+
+.modal {
+  width: min(800px, 100%);
+  padding: 30px 29px 18px 20px;
+}
+
+.modal textarea {
+  display: block;
+  width: 100%;
+  height: 113px;
+  resize: none;
+  background: #fff;
+  font-size: 24px;
+  line-height: 1.35;
+  padding: 9px 18px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.btn-confirm {
+  width: 155px;
+  height: 43px;
+  font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 16px 12px 32px;
+  }
+
+  .feed {
+    margin-top: 24px;
+    gap: 20px;
+  }
+
+  .add-form {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .add-form input,
+  .btn-add {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .post-text {
+    min-height: 0;
+    margin-right: 16px;
+    font-size: 18px;
+  }
+
+  .post-actions,
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .comment-form,
+  .comment {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .comment-form input,
+  .btn-add-comment,
+  .comment-text,
+  .btn-delete-comment {
+    width: 100%;
+  }
+
+  .post-actions,
+  .comment-form {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .post-count {
+    flex-basis: 100%;
+    order: 4;
+  }
+
+  .comments {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .btn-comments,
+  .btn-edit,
+  .btn-delete,
+  .btn-hide,
+  .btn-confirm,
+  .btn-close {
+    width: auto;
+    min-width: 112px;
+    padding: 0 16px;
+  }
+
+  .btn-hide {
+    margin-left: 16px;
+  }
+
+  .modal textarea {
+    font-size: 18px;
+  }
+
+  .btn-confirm,
+  .btn-close {
+    flex: 1;
+  }
+}
